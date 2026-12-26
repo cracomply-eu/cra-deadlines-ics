@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cra-deadlines-ics"
+version = "1.1.0"
+description = "Calendar files (.ics) with the dates of the EU Cyber Resilience Act and its Article 14 reporting deadlines."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["cyber-resilience-act", "icalendar", "ics", "vulnerability-disclosure"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.urls]
+Repository = "https://github.com/Chausillo/cra-deadlines-ics"
+Issues = "https://github.com/Chausillo/cra-deadlines-ics/issues"
+Changelog = "https://github.com/Chausillo/cra-deadlines-ics/blob/main/CHANGELOG.md"
+CRAComply = "https://cracomply.pages.dev/"
+
+[project.scripts]
+cra-deadlines-ics = "cra_deadlines_ics:main"
+
+[tool.setuptools]
+py-modules = ["cra_deadlines_ics"]

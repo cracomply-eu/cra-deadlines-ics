@@ -16,11 +16,12 @@ class TestCraDeadlinesIcs(unittest.TestCase):
         self.assertIn("DTSTART;VALUE=DATE:20241210\r\n", ics)
         self.assertIn("DTSTART;VALUE=DATE:20260911\r\n", ics)
         self.assertIn("DTSTART;VALUE=DATE:20271211\r\n", ics)
-        self.assertEqual(ics.count("BEGIN:VEVENT"), 3)
+        self.assertIn("DTSTART;VALUE=DATE:20260611\r\n", ics)
+        self.assertEqual(ics.count("BEGIN:VEVENT"), 4)
 
     def test_article14_incident_exact_24h_72h_14d_math(self):
         disc = cal.parse_iso_utc("2026-09-15T09:00:00Z")
-        ics = cal.build_article14_incident_ics(disc, incident_id="CVE-2026-9999")
+        ics = cal.build_article14_incident_ics(disc, incident_id="CVE-2026-9999", fix_available_utc=disc)
         self.assertEqual(ics.count("BEGIN:VEVENT"), 3)
         self.assertIn("DTSTART:20260916T090000Z\r\n", ics)
         self.assertIn("DTSTART:20260918T090000Z\r\n", ics)

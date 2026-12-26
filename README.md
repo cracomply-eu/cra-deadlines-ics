@@ -1,36 +1,71 @@
 # cra-deadlines-ics
 
-Zero-dependency Python CLI and ready-to-import **RFC 5545 (`.ics`)** calendars for the **EU Cyber Resilience Act (Regulation (EU) 2024/2847)**.
+Calendar files (`.ics`) for the EU Cyber Resilience Act, Regulation (EU) 2024/2847: the dates from which it applies, and the Article 14 reporting deadlines for a vulnerability or incident.
 
-## Pre-generated calendar
-Import [`calendars/eu-cra-statutory-milestones.ics`](calendars/eu-cra-statutory-milestones.ics) directly into Google Calendar, Outlook, or Apple Calendar for the statutory dates:
-- **10 Dec 2024** — Entry into force
-- **11 Sep 2026** — Mandatory Article 14 ENISA vulnerability/incident reporting (24h / 72h / 14d)
-- **11 Dec 2027** — Full application (Annex I, SBOM, Annex VII technical documentation, Annex V CE marking)
+## Dates of the regulation
 
-## Generate an Article 14 incident response calendar (Python 3.10+, zero dependencies)
+Import the file in your language into your calendar program:
+[English](calendars/cra-milestones-en.ics), [Spanish](calendars/cra-milestones-es.ics), [German](calendars/cra-milestones-de.ics), [French](calendars/cra-milestones-fr.ics), [Italian](calendars/cra-milestones-it.ics), [Dutch](calendars/cra-milestones-nl.ics).
+
+| Date | What happens | Source |
+|---|---|---|
+| 10 December 2024 | The regulation enters into force | Art. 71(1) |
+| 11 June 2026 | Rules on notifying conformity assessment bodies apply (Chapter IV) | Art. 71(2) |
+| 11 September 2026 | Manufacturers must report actively exploited vulnerabilities and severe incidents (Article 14) | Art. 71(2) |
+| 11 December 2027 | Everything else applies | Art. 71(2) |
+
+## Reporting deadlines
+
+It needs Python 3.10 or later and has no other dependencies.
 
 ```bash
-python cra_deadlines_ics.py incident \
-  --discovered 2026-09-15T09:00:00Z \
-  --id CVE-2026-1234 \
-  --out incident-timeline.ics
+pip install git+https://github.com/Chausillo/cra-deadlines-ics@v1.1.0
 ```
 
-Regenerate statutory milestones:
+For an actively exploited vulnerability:
+
 ```bash
-python cra_deadlines_ics.py milestones --out calendars/eu-cra-statutory-milestones.ics
+cra-deadlines-ics incident --id CVE-2026-1234 --discovered 2026-09-15T09:00:00Z --out deadlines.ics
 ```
 
-## Run tests
+This writes the early warning (24 hours) and the notification (72 hours). The final report counts from the day a fix or mitigation is available, so add it when you know that date:
+
 ```bash
-python -m unittest discover -s tests -v
+cra-deadlines-ics incident --id CVE-2026-1234 --discovered 2026-09-15T09:00:00Z --fix-available 2026-10-01T12:00:00Z --out deadlines.ics
 ```
 
-## Disclaimer & Related
-Reference tooling based on Regulation (EU) 2024/2847 (EUR-Lex). Not legal advice; official ENISA/CSIRT notifications remain the manufacturer's responsibility.
+The events keep the same identifiers, so programs that follow RFC 5545 update them instead of adding copies.
 
-For a full client-side EU CRA SBOM & Article 14 browser workspace, see **[CRAComply](https://github.com/Chausillo/cracomply)** ([live app](https://cracomply.pages.dev/)).
+For a severe incident, the final report is due one month after you send the 72-hour notification:
 
-## License
-MIT — see [LICENSE](LICENSE).
+```bash
+cra-deadlines-ics incident --type incident --id INC-7 --discovered 2026-09-15T09:00:00Z --notified 2026-09-17T16:00:00Z --out deadlines.ics
+```
+
+| Report | Vulnerability, Art. 14(2) | Severe incident, Art. 14(4) |
+|---|---|---|
+| Early warning | 24 hours after becoming aware | 24 hours after becoming aware |
+| Notification | 72 hours after becoming aware | 72 hours after becoming aware |
+| Final report | 14 days after a corrective or mitigating measure is available | One month after the notification |
+
+Other options: `--lang en|es|de|fr|it|nl`, and `--out -` for standard output. Without installing it, use `python cra_deadlines_ics.py` in place of `cra-deadlines-ics`.
+
+Some calendar programs ignore the reminders in imported files. Check that yours keeps them.
+
+## Limits
+
+It adds hours, days or a month to the time you enter. It does not move deadlines for weekends or public holidays, and it does not decide whether you must report. It is not legal advice. The [text of the regulation](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) prevails.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -t .
+```
+
+## Related
+
+[CRAComply](https://cracomply.pages.dev/) checks dependencies for known vulnerabilities in the browser and helps to prepare CRA documents. It is made by the same author.
+
+## Licence
+
+[MIT](LICENSE)
