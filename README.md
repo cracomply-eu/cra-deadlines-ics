@@ -19,7 +19,7 @@ Import the file in your language into your calendar program:
 It needs Python 3.10 or later and has no other dependencies.
 
 ```bash
-pip install git+https://github.com/Chausillo/cra-deadlines-ics@v1.1.0
+pip install git+https://github.com/cracomply-eu/cra-deadlines-ics@v1.1.0
 ```
 
 For an actively exploited vulnerability:

@@ -19,9 +19,9 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/Chausillo/cra-deadlines-ics"
-Issues = "https://github.com/Chausillo/cra-deadlines-ics/issues"
-Changelog = "https://github.com/Chausillo/cra-deadlines-ics/blob/main/CHANGELOG.md"
+Repository = "https://github.com/cracomply-eu/cra-deadlines-ics"
+Issues = "https://github.com/cracomply-eu/cra-deadlines-ics/issues"
+Changelog = "https://github.com/cracomply-eu/cra-deadlines-ics/blob/main/CHANGELOG.md"
 CRAComply = "https://cracomply.pages.dev/"
 
 [project.scripts]
